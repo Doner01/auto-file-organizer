@@ -1,0 +1,64 @@
+# Auto File Organizer - configuration
+#
+# This file was generated automatically on first run. Edit it to customise how
+# files are sorted; changes are picked up the next time the organizer starts.
+#
+# Matching rules:
+#   * Extensions are case-insensitive and written without the leading dot.
+#   * Multi-part extensions such as "tar.gz" are supported. The longest matching
+#     extension wins; ties go to the category listed first.
+#   * Files that match no category are moved to `other_folder`.
+#   * If you define any [[categories]], they replace the whole default list.
+
+# Folder for files that match no category.
+other_folder = "Other"
+
+# Skip hidden files (Windows "hidden"/"system" attribute, or names starting with ".").
+skip_hidden = true
+
+# Extensions used by browsers and download managers for unfinished downloads.
+# These files are never moved, and a file such as "movie.mp4" is left alone
+# while a companion "movie.mp4.part" (or similar) still exists next to it.
+ignore_extensions = ["crdownload", "part", "partial", "tmp", "temp", "download", "opdownload", "!ut", "aria2"]
+
+# Exact file names that are never moved (case-insensitive).
+ignore_files = ["desktop.ini", "thumbs.db"]
+
+# File-name prefixes that are never moved (e.g. Office lock files like "~$report.docx").
+ignore_prefixes = ["~$"]
+
+[watch]
+# Wait this long after the last change in the folder before sorting (milliseconds).
+settle_ms = 2000
+# Sort anyway if changes keep arriving for this long (milliseconds).
+max_wait_ms = 30000
+# How often to retry files that were busy (still open in another program).
+retry_ms = 5000
+
+[[categories]]
+name = "Images"
+extensions = ["jpg", "jpeg", "jfif", "png", "gif", "bmp", "tif", "tiff", "webp", "avif", "heic", "heif", "svg", "ico", "psd", "raw", "cr2", "nef", "arw", "dng"]
+
+[[categories]]
+name = "Documents"
+extensions = ["pdf", "doc", "docx", "odt", "rtf", "txt", "md", "xls", "xlsx", "ods", "csv", "ppt", "pptx", "odp", "epub", "mobi", "djvu", "xps", "one", "tex"]
+
+[[categories]]
+name = "Videos"
+extensions = ["mp4", "mkv", "avi", "mov", "wmv", "flv", "webm", "m4v", "mpg", "mpeg", "3gp", "vob", "m2ts"]
+
+[[categories]]
+name = "Audio"
+extensions = ["mp3", "wav", "flac", "aac", "ogg", "oga", "opus", "wma", "m4a", "aiff", "alac", "mid", "midi"]
+
+[[categories]]
+name = "Archives"
+extensions = ["zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "zst", "cab", "iso", "img", "tar.gz", "tar.bz2", "tar.xz", "tar.zst"]
+
+[[categories]]
+name = "Installers"
+extensions = ["exe", "msi", "msix", "msixbundle", "appx", "appxbundle", "apk", "dmg", "pkg", "deb", "rpm", "appimage"]
+
+[[categories]]
+name = "Code"
+extensions = ["rs", "py", "js", "mjs", "ts", "jsx", "tsx", "java", "kt", "c", "h", "cpp", "hpp", "cs", "go", "rb", "php", "swift", "lua", "r", "sql", "sh", "ps1", "bat", "cmd", "html", "htm", "css", "scss", "json", "xml", "yaml", "yml", "toml", "ini", "ipynb"]
